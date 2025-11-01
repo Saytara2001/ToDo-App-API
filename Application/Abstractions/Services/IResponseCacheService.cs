@@ -1,8 +1,7 @@
-﻿namespace Application.Abstractions.Services
+﻿namespace Application.Abstractions.Services;
+
+public interface IResponseCacheService
 {
-    public interface IResponseCacheService
-    {
-        Task CacheResponseAsync(string key, object response, TimeSpan expiration);
-        Task<string?> GetCachedResponse(string key);
-    }
+    Task CacheResponseAsync(string key, object response, TimeSpan expiration);
+    Task<string?> GetCachedResponse(string key);
 }

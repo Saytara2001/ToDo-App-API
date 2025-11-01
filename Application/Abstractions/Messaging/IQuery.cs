@@ -1,14 +1,13 @@
 ﻿using Domain.Shared;
 using MediatR;
 
-namespace Application.Abbstractions.Messaging
+namespace Application.Abbstractions.Messaging;
+
+public interface IQuery<TResponse> : IRequest<Result<TResponse>>
 {
-    public interface IQuery<TResponse> : IRequest<Result<TResponse>>
-    {
-    }
+}
 
-    public interface IPaginateQuery<TResponse> : IRequest<Pagination<TResponse>>
-    {
+public interface IPaginateQuery<TResponse> : IRequest<Pagination<TResponse>>
+{
 
-    }
 }

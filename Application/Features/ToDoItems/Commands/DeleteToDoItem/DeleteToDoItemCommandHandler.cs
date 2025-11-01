@@ -4,37 +4,36 @@ using Domain.Repositories;
 using Domain.Shared;
 
 
-namespace Application.Features.ToDoItems.Commands.DeleteToDoItem.DeleteToDoItemPermanently
+namespace Application.Features.ToDoItems.Commands.DeleteToDoItem.DeleteToDoItemPermanently;
+
+public sealed class DeleteToDoItemCommandHandler : ICommandHandler<DeleteToDoItemCommand>
 {
-    public sealed class DeleteToDoItemCommandHandler : ICommandHandler<DeleteToDoItemCommand>
+    private readonly IGenericRepository<TodoItem> _todoRepository;
+
+    public DeleteToDoItemCommandHandler(IGenericRepository<TodoItem> todoRepository)
     {
-        private readonly IGenericRepository<TodoItem> _todoRepository;
+        _todoRepository = todoRepository;
+    }
+    public async Task<Result> Handle(DeleteToDoItemCommand request, CancellationToken cancellationToken)
+    {
+        var item = await _todoRepository.GetByIdAsync(request.Id);
 
-        public DeleteToDoItemCommandHandler(IGenericRepository<TodoItem> todoRepository)
+        if (item is null)
         {
-            _todoRepository = todoRepository;
+            return Result.Failure(Error.NotFound("Item not Found"));
         }
-        public async Task<Result> Handle(DeleteToDoItemCommand request, CancellationToken cancellationToken)
+
+        if (request.DeletePermanently)
         {
-            var item = await _todoRepository.GetByIdAsync(request.Id);
-
-            if (item is null)
-            {
-                return Result.Failure(Error.NotFound("Item not Found"));
-            }
-
-            if (request.DeletePermanently)
-            {
-                item.HardDelete();
-            }
-            else
-            {
-                item.SoftDelete();
-            }
-
-            await _todoRepository.SaveChangesAsync();
-
-            return Result.Success();
+            item.HardDelete();
         }
+        else
+        {
+            item.SoftDelete();
+        }
+
+        await _todoRepository.SaveChangesAsync();
+
+        return Result.Success();
     }
 }

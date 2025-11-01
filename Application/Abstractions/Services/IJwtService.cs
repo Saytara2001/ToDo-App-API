@@ -1,11 +1,10 @@
 ﻿using Domain.Entities;
 
-namespace Application.Abbstractions.Services
+namespace Application.Abbstractions.Services;
+
+public interface IJwtService
 {
-    public interface IJwtService
-    {
-        Task<string> GenerateToken(User user);
-        Guid? GetUserIdFromToken(string token);
-        bool ValidateToken(string token);
-    }
+    Task<string> GenerateToken(User user);
+    Guid? GetUserIdFromToken(string token);
+    bool ValidateToken(string token);
 }

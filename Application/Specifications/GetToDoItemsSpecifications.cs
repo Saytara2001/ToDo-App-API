@@ -1,22 +1,21 @@
 ﻿using Domain.Entities;
 using Domain.Specification;
 
-namespace Application.Specifications
+namespace Application.Specifications;
+
+public sealed class GetToDoItemsSpecifications : Specification<TodoItem>
 {
-    public sealed class GetToDoItemsSpecifications : Specification<TodoItem>
+    public GetToDoItemsSpecifications(int page = 1, int pageSize = 10, string? searchTerm = null, bool isCompleted = false)
     {
-        public GetToDoItemsSpecifications(int page = 1, int pageSize = 10, string? searchTerm = null, bool isCompleted = false)
+        AddCriteria(t => t.IsCompleted == isCompleted);
+
+        if (!string.IsNullOrEmpty(searchTerm))
         {
-            AddCriteria(t => t.IsCompleted == isCompleted);
+            string searchTermLower = searchTerm.ToLower();
+            AddCriteria(t => t.Title.ToLower().Contains(searchTermLower) ||
+             (!string.IsNullOrEmpty(t.Description) && t.Description!.ToLower().Contains(searchTermLower)));
 
-            if (!string.IsNullOrEmpty(searchTerm))
-            {
-                string searchTermLower = searchTerm.ToLower();
-                AddCriteria(t => t.Title.ToLower().Contains(searchTermLower) ||
-                 (!string.IsNullOrEmpty(t.Description) && t.Description!.ToLower().Contains(searchTermLower)));
-
-            }
-            ApplyPaging(pageSize, page);
         }
+        ApplyPaging(pageSize, page);
     }
 }

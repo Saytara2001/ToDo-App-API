@@ -1,8 +1,6 @@
-﻿
-namespace Domain.Primitives
+﻿namespace Domain.Primitives;
+
+public interface IHardDeleteEntity
 {
-    public interface IHardDeleteEntity
-    {
-        public bool ForceDelete { get; }   
-    }
+    public bool ForceDelete { get; }   
 }

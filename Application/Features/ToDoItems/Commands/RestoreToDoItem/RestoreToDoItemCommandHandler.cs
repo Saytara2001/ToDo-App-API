@@ -3,30 +3,29 @@ using Domain.Entities;
 using Domain.Repositories;
 using Domain.Shared;
 
-namespace Application.Features.ToDoItems.Commands.RestoreToDoItem
+namespace Application.Features.ToDoItems.Commands.RestoreToDoItem;
+
+public sealed class RestoreToDoItemCommandHandler : ICommandHandler<RestoreToDoItemCommand>
 {
-    public sealed class RestoreToDoItemCommandHandler : ICommandHandler<RestoreToDoItemCommand>
+    private readonly IGenericRepository<TodoItem> _todoRepository;
+
+    public RestoreToDoItemCommandHandler(IGenericRepository<TodoItem> todoRepository)
     {
-        private readonly IGenericRepository<TodoItem> _todoRepository;
+        _todoRepository = todoRepository;
+    }
+    public async Task<Result> Handle(RestoreToDoItemCommand request, CancellationToken cancellationToken)
+    {
+        var item = await _todoRepository.GetByIdAsync(request.Id);
 
-        public RestoreToDoItemCommandHandler(IGenericRepository<TodoItem> todoRepository)
+        if (item is null)
         {
-            _todoRepository = todoRepository;
+            Result.Failure(Error.NotFound("Item not found"));
         }
-        public async Task<Result> Handle(RestoreToDoItemCommand request, CancellationToken cancellationToken)
-        {
-            var item = await _todoRepository.GetByIdAsync(request.Id);
 
-            if (item is null)
-            {
-                Result.Failure(Error.NotFound("Item not found"));
-            }
+        item.Restore();
 
-            item.Restore();
+        await _todoRepository.SaveChangesAsync(cancellationToken);
 
-            await _todoRepository.SaveChangesAsync(cancellationToken);
-
-            return Result.Success();
-        }
+        return Result.Success();
     }
 }

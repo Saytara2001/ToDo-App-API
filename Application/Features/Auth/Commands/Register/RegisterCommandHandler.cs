@@ -1,12 +1,10 @@
 ﻿using Application.Abbstractions.Messaging;
 using Application.Abbstractions.Services;
 using Application.Features.Auth.DTOs;
-using Application.Features.Auth.DTOs.Login;
 using Application.Features.Auth.DTOs.Register;
 using Domain.Entities;
 using Domain.Shared;
 using Microsoft.AspNetCore.Identity;
-using System.Threading.Tasks;
 
 namespace Application.Features.Auth.Commands.Register;
 

@@ -1,7 +1,6 @@
-﻿namespace Domain.Primitives
-{
-    public interface IDeleteEntities : ISoftDeleteEntity, IHardDeleteEntity
-    {
+﻿namespace Domain.Primitives;
 
-    }
+public interface IDeleteEntities : ISoftDeleteEntity, IHardDeleteEntity
+{
+
 }

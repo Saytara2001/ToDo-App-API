@@ -58,7 +58,7 @@ public static class Bootstrap
         })
         .AddRoles<IdentityRole<Guid>>()
         .AddEntityFrameworkStores<ApplicationDbContext>()
-        .AddDefaultTokenProviders();
+        .AddDefaultTokenProviders(); // Jwt Package
 
         string connectionString = configuration.GetConnectionString("Database")!;
         string redisConnectionString = configuration.GetConnectionString("redis")!;
@@ -66,14 +66,12 @@ public static class Bootstrap
         if (string.IsNullOrWhiteSpace(connectionString))
             throw new ArgumentException("A Valid Database Connection string must be provided.");
 
-        //services.AddSingleton<SoftDeleteEntitiesInterceptor>();
         services.AddSingleton<DeleteEntitiesInterceptor>();
         services.AddSingleton<AuditableEntitiesInterceptor>();
 
         services.AddDbContext<ApplicationDbContext>((sp, options) =>
         {
             options.UseSqlServer(connectionString);
-            //options.AddInterceptors(sp.GetRequiredService<SoftDeleteEntitiesInterceptor>());
             options.AddInterceptors(sp.GetRequiredService<DeleteEntitiesInterceptor>());
             options.AddInterceptors(sp.GetRequiredService<AuditableEntitiesInterceptor>());
         });

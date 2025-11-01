@@ -1,13 +1,11 @@
-﻿
-namespace Domain.Primitives
+﻿namespace Domain.Primitives;
+
+public abstract class Entity<TKey> 
 {
-    public abstract class Entity<TKey> 
+    public TKey Id { get; init; }
+    protected Entity() { }
+    protected Entity(TKey id)
     {
-        public TKey Id { get; init; }
-        protected Entity() { }
-        protected Entity(TKey id)
-        {
-            Id = id;
-        }
+        Id = id;
     }
 }
